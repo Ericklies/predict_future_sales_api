@@ -1,0 +1,22 @@
+# Solo el API. Para levantar API + web app juntos usa el
+# docker-compose.yml del repo predict_future_sales_webapp.
+services:
+  api:
+    build: .
+    image: predict_future_sales_api:1.0.0
+    environment:
+      TZ: America/Guatemala   # timestamp de las respuestas en hora local
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./logs:/home/usuario/app/logs
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health')"
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s

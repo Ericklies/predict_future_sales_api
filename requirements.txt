@@ -1,0 +1,14 @@
+# API (Python 3.11). Versiones fijas.
+fastapi==0.165.2
+uvicorn[standard]==0.55.0
+pydantic==2.14.4
+
+# Librerías del pipeline: DEBEN coincidir con el entorno de entrenamiento
+# de la Fase 2 (repo develcd9614709, .venv). Si cambian, el .pkl puede no
+# cargar o predecir distinto.
+scikit-learn==1.9.1
+joblib==1.6.0
+pandas==3.1.1
+numpy==2.4.6
+scipy==1.17.1
+lightgbm==4.7.0
