@@ -1,0 +1,26 @@
+[project]
+name = "predict_future_sales_api"
+version = "1.0.0"
+description = "API de predicción de ventas mensuales (Predict Future Sales)."
+requires-python = "~=3.11.0"
+
+[tool.ruff]
+line-length = 79
+target-version = "py311"
+extend-exclude = [".venv"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "N", "B", "UP", "D"]
+ignore = ["D100", "D104", "D105", "D107"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# Las clases de la Fase 2 conservan su firma sklearn (X, y) y docstrings.
+"eda_predict_future_sales/features.py" = ["N803", "N806", "D102", "D103"]
+"tests/*" = ["D103"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::DeprecationWarning:starlette.*"]
