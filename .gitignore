@@ -1,0 +1,30 @@
+# Entorno virtual y secretos
+.venv/
+venv/
+.env
+
+# Modelo serializado: se descarga del GitHub Release (ver README)
+models/*.pkl
+!models/.gitkeep
+
+# Logs del API
+logs/*
+!logs/.gitkeep
+
+# Datos crudos de Kaggle (nunca se versionan)
+data/
+sales_train.csv
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Editores / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
