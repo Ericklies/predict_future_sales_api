@@ -112,4 +112,6 @@ sklearn en su estado, así que se tomaron del `.venv` donde se entrenó.
 - Local: `uvicorn` o `docker compose`.
 - Nube: Hugging Face Spaces (SDK Docker, `app_port: 8000`). La imagen
   descarga el `.pkl` del Release durante el build.
-- El timestamp usa la hora local del servidor (en HF Spaces es UTC).
+- El timestamp usa la hora local del servidor. En docker compose se fija
+  `TZ=America/Guatemala`; en HF Spaces es UTC salvo que se defina la
+  variable `TZ` en la configuración del Space.

@@ -4,6 +4,8 @@ services:
   api:
     build: .
     image: predict_future_sales_api:1.0.0
+    environment:
+      TZ: America/Guatemala   # timestamp de las respuestas en hora local
     ports:
       - "8000:8000"
     volumes:
